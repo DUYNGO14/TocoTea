@@ -1,8 +1,16 @@
 import Storefront from "./storefront";
-import { menuGroups, milkTeas } from "./catalog";
+import { menuGroups } from "./catalog";
 import { getSiteOrigin, serializeJsonLd } from "../lib/seo.mjs";
 
 const origin = getSiteOrigin();
+const shareOrigin = origin ?? "https://tocotea.vercel.app";
+const shareImage = {
+  url: new URL("/tocotea-share.jpg", shareOrigin).href,
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "TocoTea – Trà ngon, vị riêng",
+};
 const title = "TocoTea | Trà sữa, trà trái cây, trà hoa và cà phê";
 const count = menuGroups.reduce((total, group) => total + group.items.length, 0);
 const description = `Khám phá thực đơn ${count} món của TocoTea, từ trà sữa, trà trái cây, trà hoa đến cà phê. Chọn món hoặc tự pha ly theo vị, kích thước và topping bạn thích.`;
@@ -13,12 +21,13 @@ export const metadata = {
   alternates: origin ? { canonical: "/" } : undefined,
   openGraph: {
     title, description, siteName: "TocoTea", locale: "vi_VN", type: "website",
-    ...(origin && { url: "/", images: [{ url: milkTeas[2].image.src, alt: milkTeas[2].name }] }),
+    url: new URL("/", shareOrigin).href,
+    images: [shareImage],
   },
   twitter: {
-    card: origin ? "summary_large_image" : "summary",
+    card: "summary_large_image",
     title, description,
-    ...(origin && { images: [milkTeas[2].image.src] }),
+    images: [{ url: shareImage.url, alt: shareImage.alt }],
   },
 };
 
