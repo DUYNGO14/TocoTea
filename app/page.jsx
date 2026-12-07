@@ -43,10 +43,16 @@ const drinks = [
   { id: "berry", name: "Dâu Đậm Vị", note: "Sốt dâu đậm, thạch giòn", price: 59000, color: "#f5a695", image: berry },
 ];
 
+const [saltCoffee, lotusTea, peachTea] = ["ca-phe-kem-muoi", "tra-sen-nhan", "tra-dao-sa"].map((id) =>
+  newDrinkGroups.flatMap((group) => group.items).find((drink) => drink.id === id));
+
 const heroSlides = [
   { drink: drinks[2], title: "Mềm tan", accent: "là mê", description: "Cacao đậm vị, kem sữa mềm mịn và trân châu dai." },
   { drink: drinks[1], title: "Matcha", accent: "thanh mát", description: "Matcha thơm dịu, kem sữa mềm mịn, hậu vị thanh." },
   { drink: drinks[0], title: "Vị dâu", accent: "chua ngọt", description: "Vị dâu chua nhẹ hòa cùng lớp kem sữa mịn." },
+  { drink: saltCoffee, cutout: true, label: "Cà phê", title: "Cà phê", accent: "kem muối", description: "Cà phê đậm vị, lớp kem muối béo mịn." },
+  { drink: lotusTea, cutout: true, label: "Trà hoa", title: "Trà sen", accent: "ngọt thanh", description: "Hương sen dịu hòa với vị ngọt thanh của nhãn." },
+  { drink: peachTea, cutout: true, label: "Trà trái cây", title: "Trà đào", accent: "thơm sả", description: "Đào chua ngọt, thoảng hương sả trong ly trà đá." },
 ];
 
 const menuGroups = [{ id: "milk", label: "Trà sữa", items: drinks }, ...newDrinkGroups];
@@ -88,7 +94,14 @@ function DrinkMenu({ category, onCategoryChange, onAdd }) {
   return (
     <section className="menu shell" id="menu">
       <div className="menu-heading">
-        <div><h2>Thực đơn <em>TocoTea</em></h2><p>Giá minh họa</p></div>
+        <div className="menu-intro">
+          <div className="menu-intro-copy"><h2>Thực đơn <em>TocoTea</em></h2><p>Giá minh họa</p></div>
+          <div className="menu-showcase" aria-hidden="true">
+            <Image src={lotusTea.image} alt="" sizes="180px" />
+            <Image src={peachTea.image} alt="" sizes="210px" />
+            <Image src={saltCoffee.image} alt="" sizes="180px" />
+          </div>
+        </div>
         <div className="menu-filters" role="group" aria-label="Lọc theo nhóm đồ uống">
           {menuCategories.map((item) => (
             <button key={item.id} aria-pressed={category === item.id}
@@ -110,7 +123,6 @@ function DrinkMenu({ category, onCategoryChange, onAdd }) {
               {group.items.map((option) => (
                 <article key={option.id} className="menu-card" id={`mon-${option.id}`} style={{ "--card": option.color }}>
                   <div className="card-art">
-                    <span aria-hidden="true">✦</span>
                     <Cup drink={option} cutout={group.id !== "milk"} />
                   </div>
                   <div className="card-copy">
@@ -412,8 +424,8 @@ export default function Home() {
         <span className="scroll-progress" aria-hidden="true"><span className="scroll-progress-fill" /></span>
       </header>
       <main id="main" ref={page}><span className="top-anchor" id="dau-trang" />
-        <Hero slides={heroSlides.map(({ drink, ...slide }, index) => ({
-          ...slide, id: drink.id, image: <Cup drink={drink} hero={index === 0} />,
+        <Hero slides={heroSlides.map(({ drink, cutout, ...slide }, index) => ({
+          ...slide, id: drink.id, image: <Cup drink={drink} hero={index === 0} cutout={cutout} />,
         }))}
           featured={[drinks[2], drinks[4]].map((item) => ({ ...item, formatted: formatPrice(item.price) }))}
           onFeaturedClick={() => {

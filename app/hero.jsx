@@ -161,9 +161,13 @@ export default function Hero({ slides, featured, onFeaturedClick }) {
           {slides.map((slide, index) => <div className="hero-slide" data-initial={index === 0} key={slide.id}>{slide.image}</div>)}
         </div>
         <div className="hero-copy">
-          <span className="hero-kicker">TRÀ SỮA & TOPPING</span>
           <div className="hero-description">
-            {slides.map((slide, index) => <p className="hero-description-slide" data-initial={index === 0} key={slide.id}>{slide.description}</p>)}
+            {slides.map((slide, index) => (
+              <div className="hero-description-slide" data-initial={index === 0} key={slide.id}>
+                <span className="hero-kicker">{slide.label ?? "Trà sữa & topping"}</span>
+                <p>{slide.description}</p>
+              </div>
+            ))}
           </div>
           <div className="hero-actions"><a className="button yellow" href="#tu-pha">Tự pha ly</a><a className="button hero-outline" href="#menu">Xem menu</a></div>
         </div>
